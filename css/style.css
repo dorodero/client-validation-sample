@@ -1,0 +1,209 @@
+/* 基本スタイル */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #333;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #555;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-left: 4px solid #007bff;
+    padding-left: 10px;
+}
+
+/* フォームスタイル */
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* エラー時のスタイル */
+.field-error label {
+    color: #dc3545;
+}
+
+.field-error input {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 6px;
+    display: block;
+    font-weight: 500;
+}
+
+/* エラーサマリー */
+#error-summary {
+    background-color: #fff5f5;
+    border: 2px solid #dc3545;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: none;
+}
+
+.error-summary-title {
+    color: #dc3545;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.error-summary-title::before {
+    content: "?";
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+#error-summary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+#error-summary li {
+    color: #dc3545;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+/* セクションエラー表示エリア */
+.section-errors {
+    background-color: #fff5f5;
+    border: 2px solid #dc3545;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 20px;
+    display: none;
+}
+
+.section-errors .error-message {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.section-errors .error-message:last-child {
+    margin-bottom: 0;
+}
+
+/* ボタン */
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+button[type="button"] {
+    background-color: #6c757d;
+    color: white;
+}
+
+button[type="button"]:hover {
+    background-color: #545b62;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+    }
+}
+
+/* アニメーション */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.field-error input {
+    animation: shake 0.5s;
+}

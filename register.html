@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{page.user.register}">ユーザー登録</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1 th:text="#{page.user.register}">ユーザー登録</h1>
+    
+    <!-- エラーサマリー -->
+    <div id="error-summary"></div>
+    
+    <form id="registerForm" th:action="@{/user/register}" th:object="${userForm}" method="post">
+        
+        <!-- 基本情報セクション -->
+        <section>
+            <h2>基本情報</h2>
+            
+            <!-- ユーザー名（インラインエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('username')} ? 'field-error' : ''">
+                <label for="username" th:text="#{label.username}">ユーザー名</label>
+                <input type="text" id="username" th:field="*{username}" />
+                <span th:if="${#fields.hasErrors('username')}" 
+                      th:errors="*{username}" 
+                      class="error-message"></span>
+            </div>
+            
+            <!-- メールアドレス（インラインエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('email')} ? 'field-error' : ''">
+                <label for="email" th:text="#{label.email}">メールアドレス</label>
+                <input type="email" id="email" th:field="*{email}" />
+                <span th:if="${#fields.hasErrors('email')}" 
+                      th:errors="*{email}" 
+                      class="error-message"></span>
+            </div>
+            
+            <!-- パスワード（インラインエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('password')} ? 'field-error' : ''">
+                <label for="password" th:text="#{label.password}">パスワード</label>
+                <input type="password" id="password" th:field="*{password}" />
+                <span th:if="${#fields.hasErrors('password')}" 
+                      th:errors="*{password}" 
+                      class="error-message"></span>
+            </div>
+        </section>
+        
+        <!-- 詳細情報セクション -->
+        <section>
+            <h2>詳細情報</h2>
+            
+            <!-- 年齢（セクションエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('age')} ? 'field-error' : ''">
+                <label for="age" th:text="#{label.age}">年齢</label>
+                <input type="number" id="age" th:field="*{age}" />
+            </div>
+            
+            <!-- 電話番号（セクションエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('phone')} ? 'field-error' : ''">
+                <label for="phone" th:text="#{label.phone}">電話番号</label>
+                <input type="tel" id="phone" th:field="*{phone}" placeholder="09012345678" />
+            </div>
+            
+            <!-- 住所（セクションエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('address')} ? 'field-error' : ''">
+                <label for="address" th:text="#{label.address}">住所</label>
+                <input type="text" id="address" th:field="*{address}" />
+            </div>
+            
+            <!-- このセクションのエラーをまとめて表示 -->
+            <div id="detail-section-errors" 
+                 class="section-errors"
+                 th:style="${#fields.hasErrors('age') or #fields.hasErrors('phone') or #fields.hasErrors('address')} ? 'display: block;' : 'display: none;'">
+                <span th:if="${#fields.hasErrors('age')}" 
+                      th:errors="*{age}" 
+                      th:attr="data-field='age'"
+                      class="error-message"></span>
+                <span th:if="${#fields.hasErrors('phone')}" 
+                      th:errors="*{phone}" 
+                      th:attr="data-field='phone'"
+                      class="error-message"></span>
+                <span th:if="${#fields.hasErrors('address')}" 
+                      th:errors="*{address}" 
+                      th:attr="data-field='address'"
+                      class="error-message"></span>
+            </div>
+        </section>
+        
+        <!-- 支払情報セクション（任意項目） -->
+        <section>
+            <h2>支払情報（任意）</h2>
+            
+            <!-- カード番号（セクションエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('cardNumber')} ? 'field-error' : ''">
+                <label for="cardNumber" th:text="#{label.cardNumber}">カード番号</label>
+                <input type="text" id="cardNumber" th:field="*{cardNumber}" placeholder="1234567812345678" maxlength="16" />
+            </div>
+            
+            <!-- CVV（セクションエラー） -->
+            <div class="form-group" th:classappend="${#fields.hasErrors('cvv')} ? 'field-error' : ''">
+                <label for="cvv" th:text="#{label.cvv}">セキュリティコード</label>
+                <input type="text" id="cvv" th:field="*{cvv}" placeholder="123" maxlength="3" />
+            </div>
+            
+            <!-- このセクションのエラーをまとめて表示 -->
+            <div id="payment-section-errors" 
+                 class="section-errors"
+                 th:style="${#fields.hasErrors('cardNumber') or #fields.hasErrors('cvv')} ? 'display: block;' : 'display: none;'">
+                <span th:if="${#fields.hasErrors('cardNumber')}" 
+                      th:errors="*{cardNumber}" 
+                      th:attr="data-field='cardNumber'"
+                      class="error-message"></span>
+                <span th:if="${#fields.hasErrors('cvv')}" 
+                      th:errors="*{cvv}" 
+                      th:attr="data-field='cvv'"
+                      class="error-message"></span>
+            </div>
+        </section>
+        
+        <!-- ボタン -->
+        <div class="button-group">
+            <button type="submit" th:text="#{button.submit}">登録する</button>
+            <button type="button" th:text="#{button.cancel}" onclick="history.back()">キャンセル</button>
+        </div>
+    </form>
+    
+    <!-- 重要: 外部JavaScriptファイルを先に読み込む -->
+    <script src="js/messages-util.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/validation.js"></script>
+    
+    <!-- その後でThymeleafのインラインスクリプトでMessageUtilを初期化 -->
+    <script th:inline="javascript">
+    /*<![CDATA[*/
+    // Thymeleafからメッセージとフィールド名を取得してMessageUtilを初期化
+    (function() {
+        if (typeof MessageUtil === 'undefined') {
+            console.error('MessageUtil is not loaded!');
+            return;
+        }
+        
+        MessageUtil.init(
+            {
+                required: /*[[#{M9000}]]*/ '{0}は必須です',
+                size: /*[[#{M9001}]]*/ '{0}は{2}文字以上{1}文字以下で入力してください',
+                email: /*[[#{M9002}]]*/ '{0}は正しいメールアドレス形式で入力してください',
+                min: /*[[#{M9003}]]*/ '{0}は{1}以上の値を入力してください',
+                max: /*[[#{M9004}]]*/ '{0}は{1}以下の値を入力してください',
+                pattern: /*[[#{M9005}]]*/ '{0}は半角数字のみで入力してください',
+                digits: /*[[#{M9006}]]*/ '{0}は{1}桁で入力してください',
+                maxsize: '{0}は{1}文字以下で入力してください'
+            },
+            {
+                username: /*[[#{userForm.username}]]*/ 'ユーザー名',
+                email: /*[[#{userForm.email}]]*/ 'メールアドレス',
+                password: /*[[#{userForm.password}]]*/ 'パスワード',
+                age: /*[[#{userForm.age}]]*/ '年齢',
+                phone: /*[[#{userForm.phone}]]*/ '電話番号',
+                address: /*[[#{userForm.address}]]*/ '住所',
+                cardNumber: /*[[#{userForm.cardNumber}]]*/ 'カード番号',
+                cvv: /*[[#{userForm.cvv}]]*/ 'セキュリティコード'
+            }
+        );
+        
+        console.log('MessageUtil initialized successfully');
+    })();
+    /*]]>*/
+    </script>
+</body>
+</html>
